@@ -1,0 +1,24 @@
+sudo apt update
+sudo apt install nginx -y
+sudo ufw allow 22
+sudo ufw allow 80
+sudo ufw --force enable
+sudo ufw status
+sudo apt install docker.io -y
+sudo systemctl start docker
+sudo systemctl enable docker
+sudo docker run hello-world
+sudo docker ps -a
+sudo systemctl status nginx --no-pager
+sudo systemctl stop nginx
+sudo systemctl status nginx --no-pager
+sudo docker run -d -p 80:80 --name cloud-nginx nginx
+sudo docker ps
+sudo docker inspect cloud-nginx
+sudo apt install nmap -y
+nmap localhost
+nmap localhost > nmap-results.txt
+cat nmap-results.txt
+sudo docker exec -it cloud-nginx /bin/bash
+echo '<h1>Hyunjun Kim Secure Cloud Lab</h1><p>AWS EC2 + Docker + Nginx + UFW + Nmap</p>' > /usr/share/nginx/html/index.html
+exit
